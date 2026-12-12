@@ -166,3 +166,10 @@ Select `litpal_agent` from the agent dropdown at `http://127.0.0.1:8000/dev-ui`.
 * **SQLite Database:** Point `LITPAL_DB_PATH` to any English literature SQLite database. Clear table and column names improve generated `SELECT` accuracy—run `python check_db.py` to review what the agent sees.
 
 * **Text Library (RAG):** Place additional `.txt` files (poems, essays, study notes) inside `data/texts/` (one work per file; the filename becomes the source citation) and re-run `python ingest.py`.
+
+
+## Developer Information
+
+* **Developer & Project Coordinator:** Minhajul Khan
+* **Project Type:** University Research Project
+* **Organization:** Binary Sust
