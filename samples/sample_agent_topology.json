@@ -1,0 +1,50 @@
+{
+  "project": "Litfox",
+  "framework": "Google ADK + LiteLLM + FastAPI SSE",
+  "coordinator": {
+    "name": "litpal",
+    "type": "LlmAgent",
+    "memory_tools": ["save_user_preference", "retrieve_user_preference"],
+    "citation_tags": ["[database]", "[library: <source>]", "[web]"]
+  },
+  "specialists": [
+    {
+      "name": "database_agent",
+      "type": "LlmAgent",
+      "backend": "SQLite (?mode=ro, PRAGMA query_only=ON)",
+      "tools": ["query_literature_db", "search_database"]
+    },
+    {
+      "name": "library_agent",
+      "type": "LlmAgent",
+      "backend": "ChromaDB (stanza-aware cosine RAG)",
+      "tools": ["search_passages"]
+    },
+    {
+      "name": "web_agent",
+      "type": "LlmAgent",
+      "backend": "Gemini Google Search or DuckDuckGo",
+      "tools": ["google_search", "web_search"]
+    },
+    {
+      "name": "summarizer_agent",
+      "type": "LlmAgent",
+      "backend": "Text-only close reading",
+      "tools": []
+    },
+    {
+      "name": "deep_dive_agent",
+      "type": "SequentialAgent",
+      "pipeline": [
+        {
+          "stage": "ParallelAgent",
+          "agents": ["db_researcher", "library_researcher", "web_researcher"]
+        },
+        {
+          "stage": "synthesizer",
+          "type": "LlmAgent"
+        }
+      ]
+    }
+  ]
+}

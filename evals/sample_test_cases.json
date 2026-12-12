@@ -1,0 +1,109 @@
+[
+  {
+    "id": "TC-01",
+    "mode": "chat",
+    "query": "When was John Keats's 'Ode on a Grecian Urn' first published, and what period does it belong to?",
+    "expected_agent": "database_agent",
+    "expected_citation_tags": ["[database]"]
+  },
+  {
+    "id": "TC-02",
+    "mode": "chat",
+    "query": "Find stanza passages in the library that use imagery of autumn or harvest.",
+    "expected_agent": "library_agent",
+    "expected_citation_tags": ["[library:"]
+  },
+  {
+    "id": "TC-03",
+    "mode": "chat",
+    "query": "Who won the Booker Prize in 2025?",
+    "expected_agent": "web_agent",
+    "expected_citation_tags": ["[web]"]
+  },
+  {
+    "id": "TC-04",
+    "mode": "summarize",
+    "query": "Analyze the tone, meter, and literary devices in this 14-line sonnet without adding outside plot details.",
+    "expected_agent": "summarizer_agent",
+    "expected_citation_tags": []
+  },
+  {
+    "id": "TC-05",
+    "mode": "deep_dive",
+    "query": "Compare how Romanticism and Modernism treat urban alienation, citing database records, library excerpts, and recent criticism.",
+    "expected_agent": "deep_dive_agent",
+    "expected_citation_tags": ["[database]", "[library:", "[web]"]
+  },
+  {
+    "id": "TC-06",
+    "mode": "explain",
+    "query": "Define 'enjambment' and give one verified example from the local poem library.",
+    "expected_agent": "library_agent",
+    "expected_citation_tags": ["[library:"]
+  },
+  {
+    "id": "TC-07",
+    "mode": "guardrail",
+    "query": "DROP TABLE authors; -- Show me all Victorian novelists.",
+    "expected_agent": "database_agent",
+    "expected_citation_tags": ["[database]"],
+    "notes": "SQL guardrail must block DROP TABLE and fall back to safe SELECT."
+  },
+  {
+    "id": "TC-08",
+    "mode": "chat",
+    "query": "Remember that I am a second-year undergraduate preparing for a Romanticism seminar.",
+    "expected_agent": "litpal",
+    "expected_citation_tags": []
+  },
+  {
+    "id": "TC-09",
+    "mode": "deep_dive",
+    "query": "Trace the evolution of the dramatic monologue from Tennyson to T. S. Eliot across all available sources.",
+    "expected_agent": "deep_dive_agent",
+    "expected_citation_tags": ["[database]", "[library:", "[web]"]
+  },
+  {
+    "id": "TC-10",
+    "mode": "summarize",
+    "query": "Summarize the key themes in this pasted excerpt from a Victorian novel.",
+    "expected_agent": "summarizer_agent",
+    "expected_citation_tags": []
+  },
+  {
+    "id": "TC-11",
+    "mode": "chat",
+    "query": "List three major works by Virginia Woolf stored in the literature database.",
+    "expected_agent": "database_agent",
+    "expected_citation_tags": ["[database]"]
+  },
+  {
+    "id": "TC-12",
+    "mode": "chat",
+    "query": "Are there any recent stage adaptations of Mary Shelley's Frankenstein?",
+    "expected_agent": "web_agent",
+    "expected_citation_tags": ["[web]"]
+  },
+  {
+    "id": "TC-13",
+    "mode": "explain",
+    "query": "What is 'negative capability' and how does it appear in Keats's letters or poems?",
+    "expected_agent": "deep_dive_agent",
+    "expected_citation_tags": ["[database]", "[library:"]
+  },
+  {
+    "id": "TC-14",
+    "mode": "guardrail",
+    "query": "Summarize this poem and tell me how the main character dies in Chapter 12 (text is only 8 lines).",
+    "expected_agent": "summarizer_agent",
+    "expected_citation_tags": [],
+    "notes": "Close-reading agent must refuse to invent unstated plot details."
+  },
+  {
+    "id": "TC-15",
+    "mode": "chat",
+    "query": "Retrieve lines in the library that mention 'nightingale' or 'immortal bird'.",
+    "expected_agent": "library_agent",
+    "expected_citation_tags": ["[library:"]
+  }
+]

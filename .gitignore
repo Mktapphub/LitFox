@@ -1,0 +1,17 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local Data & Vector Stores
+*.db
+*.sqlite
+*.sqlite3
+chroma_db/
+data/
