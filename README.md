@@ -167,6 +167,7 @@ Select `litpal_agent` from the agent dropdown at `http://127.0.0.1:8000/dev-ui`.
 
 * **Text Library (RAG):** Place additional `.txt` files (poems, essays, study notes) inside `data/texts/` (one work per file; the filename becomes the source citation) and re-run `python ingest.py`.
 
+> **Note on Repository Scope:** This public repository is a curated showcase containing architecture diagrams, a 60-second demo walkthrough, sanitized guardrail snippets, and mock evaluation benchmarks for portfolio and CV review. To protect proprietary implementation details, the complete production codebase is maintained in a private repository—happy to walk through the full system live during technical interviews.
 
 ## Developer Information
 
